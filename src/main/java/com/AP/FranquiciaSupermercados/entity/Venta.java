@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import java.time.LocalDate;
 
 //una sucursal puede tener muchas ventas  , de esta parte seria manytoOne
@@ -25,5 +28,10 @@ public class Venta {
     @ManyToOne
     private Sucursal sucursal;
     private double total;
+
+    //de la clase detalles Venta lo mapeamos y tenemos la direccionalidad
+    @OneToMany(mappedBy = "venta")
+    private List<DetallesVenta> detalle= new ArrayList<>();
+
 
 }

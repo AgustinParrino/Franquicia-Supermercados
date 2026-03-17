@@ -22,7 +22,7 @@ public class DetallesVenta {
     @ManyToOne
     private Producto producto;
     @ManyToOne
-    private Venta venta;
+    private Venta venta; //asociado a detalles Venta
     private int cantidad;
     private BigDecimal precioUnitario;
     private double total;
